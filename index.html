@@ -2,11 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Quick Anonymous Feedback</title>
     <meta
       name="description"
-      content="A short, 100% anonymous exit feedback survey — 4 questions, ~2 minutes."
+      content="A short, 100% anonymous exit feedback chat — 4 questions, ~2 minutes."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Before I head out, I’d love your honest take." />
@@ -29,218 +29,164 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
-    <main class="page">
-      <header class="hero">
-        <div class="pill" aria-label="Survey details">
-          <span class="pill-dot" aria-hidden="true"></span>
-          <span>100% Anonymous</span>
-          <span class="pill-sep" aria-hidden="true">·</span>
-          <span>4 Questions</span>
-          <span class="pill-sep" aria-hidden="true">·</span>
-          <span>~2 min</span>
-        </div>
+    <div class="app-shell">
+      <!-- Minimal AI-chat top bar -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand">
+            <div class="brand-avatar-wrap">
+              <img
+                src="avatar.jpg"
+                alt="Character avatar"
+                class="brand-avatar"
+                width="34"
+                height="34"
+              />
+              <span class="online-dot" aria-hidden="true"></span>
+            </div>
+            <div class="brand-meta">
+              <span class="brand-name">Exit Feedback</span>
+              <span class="brand-sub">100% anonymous · ~2 min</span>
+            </div>
+          </div>
 
-        <h1>Before I head out, I’d love your honest take.</h1>
-        <p class="subtitle">
-          As I wrap up here and move on to my next chapter, candid feedback from
-          the people I worked with means the world. No name or email is
-          collected—please don’t sugarcoat anything.
-        </p>
+          <div class="topbar-right">
+            <span class="step-pill" id="step-pill" aria-live="polite">1 / 4</span>
+            <button
+              type="button"
+              class="icon-btn"
+              id="restart-btn"
+              title="Start over"
+              aria-label="Start over"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
       </header>
 
-      <section id="form-section" class="card" aria-label="Feedback survey">
-        <form id="survey-form" novalidate>
+      <!-- Scrollable conversation feed -->
+      <main class="chat-scroll" id="chat-scroll" aria-live="polite">
+        <div class="chat-container">
+          <div class="chat-intro">
+            <h1>Before I head out, I’d love your honest take.</h1>
+            <p>No name, no email, no tracking—just 4 quick questions.</p>
+          </div>
+
+          <div class="messages" id="messages"></div>
+        </div>
+      </main>
+
+      <!-- Docked AI-chat composer -->
+      <footer class="composer-dock">
+        <div class="composer-wrap">
           <!-- Honeypot field for bot protection -->
           <input
             type="checkbox"
-            name="botcheck"
             id="botcheck"
+            name="botcheck"
             class="sr-only"
             tabindex="-1"
             autocomplete="off"
           />
 
-          <!-- Question 1 -->
-          <fieldset class="question">
-            <legend class="question-header">
-              <span class="q-num">01</span>
-              <span class="q-title">
-                Would you hire me or work with me again?
-                <span class="required" aria-hidden="true">*</span>
-              </span>
-            </legend>
+          <!-- Dynamic quick-reply chips (Q1 options, Confirm/Send, or Retry) -->
+          <div class="quick-replies" id="quick-replies" hidden></div>
 
-            <div class="choice-grid" role="radiogroup" aria-required="true">
-              <label class="choice">
-                <input type="radio" name="would_hire" value="Hell yes" required />
-                <span class="choice-box">
-                  <span class="choice-label">Hell yes</span>
-                  <span class="choice-hint">In a heartbeat</span>
-                </span>
-              </label>
+          <!-- Composer box -->
+          <form class="composer" id="composer-form" novalidate>
+            <textarea
+              id="composer-input"
+              class="composer-input"
+              rows="1"
+              placeholder="Choose an option above to start..."
+              aria-label="Your anonymous answer"
+              disabled
+            ></textarea>
 
-              <label class="choice">
-                <input type="radio" name="would_hire" value="Yes" />
-                <span class="choice-box">
-                  <span class="choice-label">Yes</span>
-                  <span class="choice-hint">Gladly</span>
+            <div class="composer-bar">
+              <div class="composer-left">
+                <span class="anon-badge">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  </svg>
+                  <span id="composer-hint">Anonymous</span>
                 </span>
-              </label>
+              </div>
 
-              <label class="choice">
-                <input type="radio" name="would_hire" value="Maybe" />
-                <span class="choice-box">
-                  <span class="choice-label">Maybe</span>
-                  <span class="choice-hint">Depends on the role</span>
-                </span>
-              </label>
-
-              <label class="choice">
-                <input type="radio" name="would_hire" value="Probably not" />
-                <span class="choice-box">
-                  <span class="choice-label">Probably not</span>
-                  <span class="choice-hint">Honest pass</span>
-                </span>
-              </label>
+              <div class="composer-actions">
+                <button
+                  type="button"
+                  id="skip-btn"
+                  class="skip-btn"
+                  hidden
+                >
+                  Skip
+                </button>
+                <button
+                  type="submit"
+                  id="send-btn"
+                  class="send-btn"
+                  aria-label="Send message"
+                  disabled
+                >
+                  <svg
+                    class="send-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 19V5" />
+                    <path d="m5 12 7-7 7 7" />
+                  </svg>
+                  <span class="send-spinner" aria-hidden="true"></span>
+                </button>
+              </div>
             </div>
+          </form>
 
-            <div class="sub-field">
-              <label for="why" class="sub-label">
-                Why? <span class="optional">(optional)</span>
-              </label>
-              <textarea
-                id="why"
-                name="why"
-                rows="3"
-                placeholder="What stood out—good or bad—that makes you say that?"
-              ></textarea>
-            </div>
-          </fieldset>
-
-          <hr class="divider" />
-
-          <!-- Question 2 -->
-          <div class="question">
-            <label for="strength" class="question-header">
-              <span class="q-num">02</span>
-              <span class="q-title">
-                What’s one strength I should definitely keep leaning into?
-                <span class="optional">(optional)</span>
-              </span>
-            </label>
-            <p class="q-desc">
-              Something I did well that you’d tell me never to lose in my next
-              role.
-            </p>
-            <textarea
-              id="strength"
-              name="strength"
-              rows="3"
-              placeholder="e.g., how I approached problems, communication, ownership..."
-            ></textarea>
-          </div>
-
-          <hr class="divider" />
-
-          <!-- Question 3 -->
-          <div class="question">
-            <label for="blind_spot" class="question-header">
-              <span class="q-num">03</span>
-              <span class="q-title">
-                What’s one blind spot or habit I should work on?
-                <span class="optional">(optional)</span>
-              </span>
-            </label>
-            <p class="q-desc">
-              The honest, constructive advice you might not have had the chance
-              to share day-to-day.
-            </p>
-            <textarea
-              id="blind_spot"
-              name="blind_spot"
-              rows="3"
-              placeholder="Anything about collaboration, pacing, communication, or habits..."
-            ></textarea>
-          </div>
-
-          <hr class="divider" />
-
-          <!-- Question 4 -->
-          <div class="question">
-            <label for="topics" class="question-header">
-              <span class="q-num">04</span>
-              <span class="q-title">
-                What topics, tools, or skills should I look more into next?
-                <span class="optional">(optional)</span>
-              </span>
-            </label>
-            <p class="q-desc">
-              Technical depth, concepts, frameworks, books, or areas worth
-              investing time in.
-            </p>
-            <textarea
-              id="topics"
-              name="topics"
-              rows="3"
-              placeholder="Topics, technologies, or skills you think would level me up..."
-            ></textarea>
-          </div>
-
-          <div
-            id="form-status"
-            class="status-banner"
-            role="alert"
-            aria-live="polite"
-            hidden
-          ></div>
-
-          <div class="actions">
-            <p class="privacy-note">
-              No sign-in, no tracking, no names stored.
-            </p>
-            <button type="submit" id="submit-btn" class="submit-btn">
-              <span class="btn-text">Send anonymous feedback</span>
-              <span class="btn-spinner" aria-hidden="true"></span>
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <section
-        id="thank-you-section"
-        class="card thank-you"
-        aria-live="polite"
-        hidden
-      >
-        <div class="check-badge" aria-hidden="true">
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
+          <p class="composer-footnote">
+            Responses are sent anonymously with zero identifying info.
+          </p>
         </div>
-        <h2>Thank you for taking the time.</h2>
-        <p>
-          Your response has been sent anonymously. I genuinely appreciate your
-          honesty—and it was great working together.
-        </p>
-        <button type="button" id="reset-btn" class="ghost-btn">
-          Submit another response
-        </button>
-      </section>
-    </main>
+      </footer>
+    </div>
 
-    <!-- Edge-peeking animated character -->
+    <!-- Edge-peeking 2-joint animated character -->
     <aside class="peeker" id="peeker" aria-label="Friendly waving character">
       <div class="peeker-bubble" id="peeker-bubble" role="status" aria-live="polite">
         <span class="peeker-bubble-text" id="peeker-bubble-text">Hi!</span>
@@ -283,6 +229,6 @@
       </button>
     </aside>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=4"></script>
   </body>
 </html>
