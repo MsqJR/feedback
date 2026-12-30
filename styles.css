@@ -542,18 +542,35 @@ textarea:focus {
   -webkit-user-drag: none;
 }
 
-.peeker-arm {
+.peeker-elbow-joint {
+  position: absolute;
+  inset: 0;
+  display: block;
   transform-origin: 49.3% 92.32%;
-  transition: transform 0.25s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1.2, 0.36, 1);
   will-change: transform;
 }
 
-.peeker-btn:hover .peeker-arm {
-  transform: rotate(-8deg);
+.peeker-hand {
+  transform-origin: 31.75% 74.11%;
+  transition: transform 0.28s cubic-bezier(0.22, 1.2, 0.36, 1);
+  will-change: transform;
 }
 
-.peeker.is-waving .peeker-arm {
-  animation: elbowWave 0.9s ease-in-out 2;
+.peeker-btn:hover .peeker-elbow-joint {
+  transform: rotate(-7deg);
+}
+
+.peeker-btn:hover .peeker-hand {
+  transform: rotate(-5deg);
+}
+
+.peeker.is-waving .peeker-elbow-joint {
+  animation: elbowWave 0.85s ease-in-out 2;
+}
+
+.peeker.is-waving .peeker-hand {
+  animation: wristWave 0.85s ease-in-out 0.1s 2;
 }
 
 @keyframes elbowWave {
@@ -561,16 +578,35 @@ textarea:focus {
   100% {
     transform: rotate(0deg);
   }
-  22% {
-    transform: rotate(-12deg);
+  24% {
+    transform: rotate(-16deg);
   }
-  48% {
-    transform: rotate(9deg);
+  52% {
+    transform: rotate(11deg);
   }
-  72% {
-    transform: rotate(-11deg);
+  76% {
+    transform: rotate(-13deg);
   }
-  88% {
+  90% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes wristWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  24% {
+    transform: rotate(-8deg);
+  }
+  52% {
+    transform: rotate(11deg);
+  }
+  76% {
+    transform: rotate(-7deg);
+  }
+  90% {
     transform: rotate(6deg);
   }
 }
@@ -618,11 +654,13 @@ textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   .peeker,
   .peeker-bubble,
-  .peeker-arm {
+  .peeker-elbow-joint,
+  .peeker-hand {
     transition: none;
   }
 
-  .peeker.is-waving .peeker-arm,
+  .peeker.is-waving .peeker-elbow-joint,
+  .peeker.is-waving .peeker-hand,
   .peeker.is-waving .wave-hand {
     animation: none;
   }
