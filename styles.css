@@ -523,40 +523,55 @@ textarea:focus {
   border-radius: 16px;
 }
 
-.peeker-img {
+.peeker-rig {
+  position: relative;
   display: block;
   width: clamp(118px, 18vw, 178px);
-  height: auto;
+  aspect-ratio: 359 / 560;
+  overflow: visible;
   filter: drop-shadow(-6px 10px 16px rgba(24, 24, 27, 0.18));
+}
+
+.peeker-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.peeker-arm {
+  transform-origin: 50.14% 91.79%;
   transition: transform 0.25s ease;
+  will-change: transform;
 }
 
-.peeker-btn:hover .peeker-img {
-  transform: translateX(-4px) rotate(-2deg);
+.peeker-btn:hover .peeker-arm {
+  transform: rotate(-8deg);
 }
 
-.peeker.is-waving .peeker-btn {
-  animation: peekerWave 0.95s ease-in-out 2;
+.peeker.is-waving .peeker-arm {
+  animation: elbowWave 0.9s ease-in-out 2;
 }
 
-@keyframes peekerWave {
+@keyframes elbowWave {
   0%,
   100% {
-    transform: rotate(0deg) translateX(0);
+    transform: rotate(0deg);
   }
-  20% {
-    transform: rotate(-7deg) translateX(-6px);
+  22% {
+    transform: rotate(-12deg);
   }
-  42% {
-    transform: rotate(3deg) translateX(2px);
+  48% {
+    transform: rotate(9deg);
   }
-  64% {
-    transform: rotate(-6deg) translateX(-5px);
+  72% {
+    transform: rotate(-11deg);
   }
-  84% {
-    transform: rotate(2deg) translateX(1px);
+  88% {
+    transform: rotate(6deg);
   }
 }
 
@@ -588,7 +603,7 @@ textarea:focus {
     bottom: 12px;
   }
 
-  .peeker-img {
+  .peeker-rig {
     width: 112px;
   }
 
@@ -603,11 +618,11 @@ textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   .peeker,
   .peeker-bubble,
-  .peeker-img {
+  .peeker-arm {
     transition: none;
   }
 
-  .peeker.is-waving .peeker-btn,
+  .peeker.is-waving .peeker-arm,
   .peeker.is-waving .wave-hand {
     animation: none;
   }

@@ -253,13 +253,23 @@
         aria-label="Wave hello"
         title="Tap to wave!"
       >
-        <img
-          src="peek-hi.png"
-          alt="3D character leaning from the edge of the screen waving hello"
-          class="peeker-img"
-          width="359"
-          height="560"
-        />
+        <span class="peeker-rig">
+          <img
+            src="peek-body.png"
+            alt="3D character leaning from the edge of the screen"
+            class="peeker-layer peeker-body"
+            width="359"
+            height="560"
+          />
+          <img
+            src="peek-arm.png"
+            alt=""
+            aria-hidden="true"
+            class="peeker-layer peeker-arm"
+            width="359"
+            height="560"
+          />
+        </span>
       </button>
     </aside>
 
