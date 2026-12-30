@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Anonymous Feedback</title>
+    <meta
+      name="description"
+      content="A short, 100% anonymous exit feedback survey — 4 questions, ~2 minutes."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="pill" aria-label="Survey details">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>100% Anonymous</span>
+          <span class="pill-sep" aria-hidden="true">·</span>
+          <span>4 Questions</span>
+          <span class="pill-sep" aria-hidden="true">·</span>
+          <span>~2 min</span>
+        </div>
+
+        <h1>Before I head out, I’d love your honest take.</h1>
+        <p class="subtitle">
+          As I wrap up here and move on to my next chapter, candid feedback from
+          the people I worked with means the world. No name or email is
+          collected—please don’t sugarcoat anything.
+        </p>
+      </header>
+
+      <section id="form-section" class="card" aria-label="Feedback survey">
+        <form id="survey-form" novalidate>
+          <!-- Honeypot field for bot protection -->
+          <input
+            type="checkbox"
+            name="botcheck"
+            id="botcheck"
+            class="sr-only"
+            tabindex="-1"
+            autocomplete="off"
+          />
+
+          <!-- Question 1 -->
+          <fieldset class="question">
+            <legend class="question-header">
+              <span class="q-num">01</span>
+              <span class="q-title">
+                Would you hire me or work with me again?
+                <span class="required" aria-hidden="true">*</span>
+              </span>
+            </legend>
+
+            <div class="choice-grid" role="radiogroup" aria-required="true">
+              <label class="choice">
+                <input type="radio" name="would_hire" value="Hell yes" required />
+                <span class="choice-box">
+                  <span class="choice-label">Hell yes</span>
+                  <span class="choice-hint">In a heartbeat</span>
+                </span>
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="would_hire" value="Yes" />
+                <span class="choice-box">
+                  <span class="choice-label">Yes</span>
+                  <span class="choice-hint">Gladly</span>
+                </span>
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="would_hire" value="Maybe" />
+                <span class="choice-box">
+                  <span class="choice-label">Maybe</span>
+                  <span class="choice-hint">Depends on the role</span>
+                </span>
+              </label>
+
+              <label class="choice">
+                <input type="radio" name="would_hire" value="Probably not" />
+                <span class="choice-box">
+                  <span class="choice-label">Probably not</span>
+                  <span class="choice-hint">Honest pass</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="sub-field">
+              <label for="why" class="sub-label">
+                Why? <span class="optional">(optional)</span>
+              </label>
+              <textarea
+                id="why"
+                name="why"
+                rows="3"
+                placeholder="What stood out—good or bad—that makes you say that?"
+              ></textarea>
+            </div>
+          </fieldset>
+
+          <hr class="divider" />
+
+          <!-- Question 2 -->
+          <div class="question">
+            <label for="strength" class="question-header">
+              <span class="q-num">02</span>
+              <span class="q-title">
+                What’s one strength I should definitely keep leaning into?
+                <span class="optional">(optional)</span>
+              </span>
+            </label>
+            <p class="q-desc">
+              Something I did well that you’d tell me never to lose in my next
+              role.
+            </p>
+            <textarea
+              id="strength"
+              name="strength"
+              rows="3"
+              placeholder="e.g., how I approached problems, communication, ownership..."
+            ></textarea>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- Question 3 -->
+          <div class="question">
+            <label for="blind_spot" class="question-header">
+              <span class="q-num">03</span>
+              <span class="q-title">
+                What’s one blind spot or habit I should work on?
+                <span class="optional">(optional)</span>
+              </span>
+            </label>
+            <p class="q-desc">
+              The honest, constructive advice you might not have had the chance
+              to share day-to-day.
+            </p>
+            <textarea
+              id="blind_spot"
+              name="blind_spot"
+              rows="3"
+              placeholder="Anything about collaboration, pacing, communication, or habits..."
+            ></textarea>
+          </div>
+
+          <hr class="divider" />
+
+          <!-- Question 4 -->
+          <div class="question">
+            <label for="topics" class="question-header">
+              <span class="q-num">04</span>
+              <span class="q-title">
+                What topics, tools, or skills should I look more into next?
+                <span class="optional">(optional)</span>
+              </span>
+            </label>
+            <p class="q-desc">
+              Technical depth, concepts, frameworks, books, or areas worth
+              investing time in.
+            </p>
+            <textarea
+              id="topics"
+              name="topics"
+              rows="3"
+              placeholder="Topics, technologies, or skills you think would level me up..."
+            ></textarea>
+          </div>
+
+          <div
+            id="form-status"
+            class="status-banner"
+            role="alert"
+            aria-live="polite"
+            hidden
+          ></div>
+
+          <div class="actions">
+            <p class="privacy-note">
+              No sign-in, no tracking, no names stored.
+            </p>
+            <button type="submit" id="submit-btn" class="submit-btn">
+              <span class="btn-text">Send anonymous feedback</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section
+        id="thank-you-section"
+        class="card thank-you"
+        aria-live="polite"
+        hidden
+      >
+        <div class="check-badge" aria-hidden="true">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+        </div>
+        <h2>Thank you for taking the time.</h2>
+        <p>
+          Your response has been sent anonymously. I genuinely appreciate your
+          honesty—and it was great working together.
+        </p>
+        <button type="button" id="reset-btn" class="ghost-btn">
+          Submit another response
+        </button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
