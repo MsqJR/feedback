@@ -34,29 +34,16 @@
   <body>
     <main class="page">
       <header class="hero">
-        <div class="hero-top">
-          <div class="avatar-frame">
-            <img
-              src="avatar.jpg"
-              alt="Illustrated 3D character waving goodbye"
-              class="hero-avatar"
-              width="112"
-              height="112"
-            />
-          </div>
-          <div class="hero-intro">
-            <div class="pill" aria-label="Survey details">
-              <span class="pill-dot" aria-hidden="true"></span>
-              <span>100% Anonymous</span>
-              <span class="pill-sep" aria-hidden="true">·</span>
-              <span>4 Questions</span>
-              <span class="pill-sep" aria-hidden="true">·</span>
-              <span>~2 min</span>
-            </div>
-
-            <h1>Before I head out, I’d love your honest take.</h1>
-          </div>
+        <div class="pill" aria-label="Survey details">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span>100% Anonymous</span>
+          <span class="pill-sep" aria-hidden="true">·</span>
+          <span>4 Questions</span>
+          <span class="pill-sep" aria-hidden="true">·</span>
+          <span>~2 min</span>
         </div>
+
+        <h1>Before I head out, I’d love your honest take.</h1>
         <p class="subtitle">
           As I wrap up here and move on to my next chapter, candid feedback from
           the people I worked with means the world. No name or email is
@@ -252,6 +239,29 @@
         </button>
       </section>
     </main>
+
+    <!-- Edge-peeking animated character -->
+    <aside class="peeker" id="peeker" aria-label="Friendly waving character">
+      <div class="peeker-bubble" id="peeker-bubble" role="status" aria-live="polite">
+        <span class="peeker-bubble-text" id="peeker-bubble-text">Hi!</span>
+        <span class="wave-hand" aria-hidden="true">👋</span>
+      </div>
+      <button
+        type="button"
+        class="peeker-btn"
+        id="peeker-btn"
+        aria-label="Wave hello"
+        title="Tap to wave!"
+      >
+        <img
+          src="peek-hi.png"
+          alt="3D character leaning from the edge of the screen waving hello"
+          class="peeker-img"
+          width="359"
+          height="560"
+        />
+      </button>
+    </aside>
 
     <script src="app.js"></script>
   </body>

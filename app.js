@@ -21,6 +21,86 @@ const statusBanner = document.getElementById("form-status");
 const submitBtn = document.getElementById("submit-btn");
 const btnText = submitBtn.querySelector(".btn-text");
 const resetBtn = document.getElementById("reset-btn");
+const peeker = document.getElementById("peeker");
+const peekerBtn = document.getElementById("peeker-btn");
+const peekerBubble = document.getElementById("peeker-bubble");
+const peekerBubbleText = document.getElementById("peeker-bubble-text");
+const peekerWaveHand = peekerBubble?.querySelector(".wave-hand");
+
+const PEEKER_GREETINGS = [
+  { text: "Hi!", emoji: "👋" },
+  { text: "Be brutally honest!", emoji: "😄" },
+  { text: "Takes ~2 min", emoji: "✨" },
+  { text: "Glad we worked together!", emoji: "🙌" },
+];
+let greetingIndex = 0;
+let waveTimer = null;
+let bubbleTimer = null;
+
+function triggerPeekerWave(message, emoji = "👋", keepBubbleOpen = false) {
+  if (!peeker || !peekerBubble || !peekerBubbleText) return;
+
+  peeker.classList.remove("is-tucked");
+  peeker.classList.add("is-visible");
+
+  if (message) {
+    peekerBubbleText.textContent = message;
+  }
+  if (peekerWaveHand) {
+    peekerWaveHand.textContent = emoji;
+  }
+
+  // Restart wave animation cleanly
+  peeker.classList.remove("is-waving");
+  void peeker.offsetWidth;
+  peeker.classList.add("is-waving");
+  peekerBubble.classList.add("is-open");
+
+  clearTimeout(waveTimer);
+  waveTimer = setTimeout(() => {
+    peeker.classList.remove("is-waving");
+  }, 2000);
+
+  clearTimeout(bubbleTimer);
+  if (!keepBubbleOpen) {
+    bubbleTimer = setTimeout(() => {
+      peekerBubble.classList.remove("is-open");
+    }, 4500);
+  }
+}
+
+if (peeker && peekerBtn) {
+  // Lean in from the edge & wave shortly after load
+  setTimeout(() => {
+    triggerPeekerWave("Hi!", "👋");
+  }, 450);
+
+  peekerBtn.addEventListener("click", () => {
+    greetingIndex = (greetingIndex + 1) % PEEKER_GREETINGS.length;
+    const { text, emoji } = PEEKER_GREETINGS[greetingIndex];
+    triggerPeekerWave(text, emoji);
+  });
+
+  // Gently tuck aside while typing in a textarea on narrow screens
+  form.addEventListener("focusin", (event) => {
+    if (
+      event.target instanceof HTMLTextAreaElement &&
+      window.innerWidth <= 900
+    ) {
+      peeker.classList.add("is-tucked");
+    }
+  });
+
+  form.addEventListener("focusout", (event) => {
+    if (event.target instanceof HTMLTextAreaElement) {
+      setTimeout(() => {
+        if (!(document.activeElement instanceof HTMLTextAreaElement)) {
+          peeker.classList.remove("is-tucked");
+        }
+      }, 120);
+    }
+  });
+}
 
 function showError(message) {
   statusBanner.textContent = message;
@@ -147,6 +227,7 @@ form.addEventListener("submit", async (event) => {
     formSection.hidden = true;
     thankYouSection.hidden = false;
     window.scrollTo({ top: 0, behavior: "smooth" });
+    triggerPeekerWave("Thank you!!", "🙌", true);
   } catch (err) {
     showError(
       err.message || "Something went wrong while sending. Please try again."
@@ -160,4 +241,5 @@ resetBtn.addEventListener("click", () => {
   clearError();
   thankYouSection.hidden = true;
   formSection.hidden = false;
+  triggerPeekerWave("Hi again!", "👋");
 });
