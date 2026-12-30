@@ -10,7 +10,7 @@
  *   2. Paste your endpoint URL (e.g. "https://formspree.io/f/abcdefgh") into `formspreeEndpoint`.
  */
 const SURVEY_CONFIG = {
-  web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
+  web3formsKey: "693479c3-d4d8-4769-a35f-75a4fecc896f",
   formspreeEndpoint: "",
 };
 
