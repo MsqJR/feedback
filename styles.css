@@ -543,7 +543,7 @@ textarea:focus {
 }
 
 .peeker-arm {
-  transform-origin: 50.14% 91.79%;
+  transform-origin: 49.3% 92.32%;
   transition: transform 0.25s ease;
   will-change: transform;
 }
